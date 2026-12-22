@@ -97,9 +97,9 @@ class BackendHelpers
      *
      * @return string
      */
-    public static function replaceToken(string $pattern, string $replacement = null, string $subject) : string
+    public static function replaceToken(string $pattern, ?string $replacement, string $subject) : string
     {
         $pattern = '/{{\s*(' . preg_quote($pattern, '/') . ')\s*}}/';
-        return preg_replace($pattern, $replacement, $subject);
+        return preg_replace($pattern, $replacement ?? '', $subject);
     }
 }

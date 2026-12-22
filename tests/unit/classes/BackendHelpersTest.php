@@ -58,6 +58,12 @@ class BackendHelpersTest extends PluginTestCase
         $this->assertEquals('includes record.id string', BackendHelpers::replaceToken('record.id', '50', 'includes record.id string'));
     }
 
+    #[TestDox('Replace token with null replacement')]
+    public function testReplaceTokenNullReplacement()
+    {
+        $this->assertSame('includes  string', BackendHelpers::replaceToken('record.id', null, 'includes {{ record.id }} string'));
+    }
+
     /**
      * Login backend user
      *
